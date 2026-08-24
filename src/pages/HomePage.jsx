@@ -4,15 +4,28 @@ import './HomePage.css';
 import { useEffect, useState } from 'react';
 export function HomePage() {
     const [products, setProducts] = useState([])
+    const [cart, setCart] = useState(0)
+    let count = 0
+    let i;
     useEffect(() => {
         axios.get('http://localhost:5000/api/products')
-        .then((response) => {
-            setProducts(response.data)
-        })
-    }, [])  
+            .then((response) => {
+                setProducts(response.data);
+            });
+
+        axios.get('http://localhost:5000/api/cart-items')
+            .then((response) => {
+                const cartQuantity = response.data.reduce(
+                    (total, item) => total + item.quantity,
+                    0
+                );
+
+                setCart(cartQuantity);
+            });
+    }, []);
     return (
         <>
-            <Header />
+            <Header cart={cart} />
             <div className="home-page">
                 <div className="products-grid">
                     {products.map((product) => {
