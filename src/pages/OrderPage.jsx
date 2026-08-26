@@ -1,9 +1,9 @@
 import './OrderPage.css'
 import {Header} from '../components/Header'
-export function OrderPage() {
+export function OrderPage({cart}) {
     return (
         <>
-            <Header />
+            <Header cart={cart}/>
             <div class="orders-page">
                 <div class="page-title">Your Orders</div>
 

@@ -11,7 +11,7 @@ import axios from 'axios'
 function App() {
   const [cart, setCart] = useState([])
   useEffect(() => {
-    axios.get('http://localhost:5000/api/cart-items')
+    axios.get('http://localhost:5000/api/cart-items?expand=product')
       .then((response) => {
         setCart(response.data)
       });
@@ -22,7 +22,7 @@ function App() {
       <Routes>
         <Route index element={<HomePage cart={cart}/>} />
         <Route path="/checkout" element={<CheckoutPage cart={cart}/>} />
-        <Route path="/orders" element={<OrderPage />} />
+        <Route path="/orders" element={<OrderPage cart={cart}/>} />
         <Route path="/tracking" element={<TrackingPage />} />
       </Routes>
     </div>
