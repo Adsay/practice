@@ -1,6 +1,10 @@
 import './header.css'
 import { Link } from 'react-router-dom'
 export function Header({cart}) {
+    let totalQuantity = 0;
+    cart.forEach((cartItem) => {
+        totalQuantity+=cartItem.quantity;
+    })
     return (
         <>
             <div class="header">
@@ -29,7 +33,7 @@ export function Header({cart}) {
 
                     <Link class="cart-link header-link" to="/checkout">
                         <img class="cart-icon" src="images/icons/cart-icon.png" />
-                        <div class="cart-quantity">{cart}</div>
+                        <div class="cart-quantity">{totalQuantity}</div>
                         <div class="cart-text">Cart</div>
                     </Link>
                 </div>
